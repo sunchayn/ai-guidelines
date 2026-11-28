@@ -1,0 +1,168 @@
+# PHP Code Shape Examples
+
+## A public method reads like an outline
+
+The public method lists every step of the operation, in order. A reader understands the
+whole flow without opening a private method.
+
+```php
+/** @final */
+class CreateFolderAction
+{
+    public function __construct(
+        private readonly ReadManifestAction $readManifestAction,
+        private readonly SaveManifestAction $saveManifestAction,
+    ) {}
+
+    /**
+     * @throws WorkspaceException
+     */
+    public function execute(FolderPath $folder): Folder
+    {
+        $this->ensureFolderIsNotRoot(folder: $folder);
+
+        $manifest = $this->readManifestAction->execute();
+
+        $this->ensureNameIsFree(
+            manifest: $manifest,
+            folder: $folder,
+        );
+
+        $createdFolder = $this->buildFolder(
+            manifest: $manifest,
+            folder: $folder,
+        );
+
+        $this->createDirectory(folder: $folder);
+
+        $this->saveFolder(
+            manifest: $manifest,
+            folder: $createdFolder,
+        );
+
+        return $createdFolder;
+    }
+
+    // The private steps follow, in the order they are called.
+}
+```
+
+## Do not nest complex calls in arguments
+
+Give the result of the inner call a name, then pass the variable.
+
+```php
+// Avoid
+$manifest = ManifestFile::fromRaw($this->readFileAction->execute($path));
+
+// Prefer
+$manifestContent = $this->readFileAction->execute(path: $path);
+
+$manifest = ManifestFile::fromRaw($manifestContent);
+```
+
+## Use multiple lines for dense code
+
+Spread code over several lines when that makes its parts easier to see.
+
+A short and familiar call stays on one line, such as a native function or a fluent
+framework method.
+
+```php
+str_repeat('a', 301);
+in_array($name, $names, true);
+'users/'.str_repeat('a', 61);
+```
+
+A call is dense when an argument is a closure, an array literal or another call with
+arguments. A dense call takes one argument per line, and so does a line longer than
+about 100 characters.
+
+An array literal passed to a call follows two instructions.
+
+1. Keep it inside the call when every value is clear. Do not move it into a variable.
+2. Write it with one item per line.
+
+```php
+$logger = $this->laravel->makeWith(
+    abstract: Logger::class,
+    parameters: [
+        'stream' => fopen('php://stdin', 'r'),
+        'level' => 'debug',
+    ],
+);
+```
+
+A chain on a dependency takes one link per line.
+
+```php
+$manifestContent = $this
+    ->readFileAction
+    ->execute(
+        path: $this->location->manifestPath(),
+    );
+```
+
+## One condition per check
+
+```php
+// Avoid
+if (! is_dir($path) && ! @mkdir($path, 0755, true) && ! is_dir($path)) {
+    throw WorkspaceException::becauseWriteFailed();
+}
+
+// Prefer
+if (is_dir($path)) {
+    return; // <- Already created.
+}
+
+@mkdir($path, 0755, true);
+
+if (is_dir($path)) {
+    return;
+}
+
+throw WorkspaceException::becauseWriteFailed();
+```
+
+## Immutable data changes through with methods
+
+```php
+// Avoid
+$requests = $manifest->requests;
+unset($requests[$id]);
+$this->saveManifestAction->execute(
+    manifest: new ManifestFile(folders: $manifest->folders, requests: $requests),
+);
+
+// Prefer
+$this->saveManifestAction->execute(
+    manifest: $manifest->withoutRequest($request),
+);
+```
+
+- A with method receives the domain object, not its loose parts.
+- It never changes the receiver. A unit test proves the original is untouched.
+- A block that repeats in two places moves into a with method.
+
+## Name parameters for the method's own job
+
+A helper names its parameter for what it does with the value. The caller keeps the name
+that explains where the value comes from.
+
+Here the caller holds a pending manifest. `saveManifest()` saves any manifest, so its
+definition calls the parameter `$manifest`, not `$pendingManifest`.
+
+```php
+public function execute(FolderPath $folder): void
+{
+    $pendingManifest = $this->buildManifestWithout(folder: $folder);
+
+    $this->saveManifest(manifest: $pendingManifest);
+}
+
+private function saveManifest(ManifestFile $manifest): void
+{
+    $this->saveManifestAction->execute(manifest: $manifest);
+}
+```

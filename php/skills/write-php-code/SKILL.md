@@ -1,0 +1,98 @@
+---
+name: write-php-code
+description: Use when writing, refactoring or reviewing PHP code. Covers types, naming, method shape, call formatting, branching, immutability and errors.
+metadata:
+  author: sunchayn
+---
+
+# Writing PHP Code
+
+Read @reference(php::code-shape-examples.md) before reshaping a class or formatting dense
+calls.
+
+## Language rules
+
+- Add `declare(strict_types=1);` to every file, unless the project does not use it.
+- Type every parameter, return value and property.
+- Use constructor property promotion. Do not keep an empty constructor.
+- Use braces on every control structure. Never use the short or alternative syntax for
+  control blocks.
+- Keep a blank line around control blocks.
+- Use TitleCase enum keys.
+- Describe array shapes in PHPDoc.
+- Use `@final` in the class doc block, not the `final` keyword, on classes that tests spy
+  or mock.
+- Import global classes, such as `use Exception;`.
+- Add `@throws` for thrown exceptions.
+- Use double-quoted interpolation instead of concatenation.
+- Pass static analysis at the project's level with real types. Do not widen a type to
+  `mixed` to silence it.
+
+## Method shape
+
+- A public method reads like an outline. It calls private steps in order, each named for
+  what it does.
+- Start a step name with a verb. Apply `use-ubiquitous-language` for names and verbs.
+- Order private methods in the order they are called.
+- Keep a private method pure when possible. It receives what it needs and returns a
+  result.
+- Name its parameters for its own job, not for the caller's story.
+- Keep side effects in methods named for them.
+- A command or a long pipeline may keep shared state in properties.
+- Compute a value right before it is used.
+- Put a signature with more than one parameter on several lines with a trailing comma.
+
+Order methods this way.
+
+1. Constructor.
+2. Public methods, following the lifecycle of the thing they manage.
+3. Private methods, in the order they are first called.
+4. Shared helpers last.
+
+## Calls
+
+- Use named arguments when a call has more than one argument or the value is unclear.
+- Fluent framework calls, such as `where()`, `when()` and `assertJsonPath()`, may stay
+  positional. A complex framework call may still use named arguments.
+- Split a call with more than one argument, one per line with a trailing comma. Short,
+  familiar native functions and fluent framework calls may stay on one line.
+- Break a call chain on a dependency one link per line.
+- Do not hide a complex expression inside an argument. Name it in a variable first.
+- Do not add a variable that only repeats a simple call.
+- A multi-line call has an empty line before and after it.
+
+## Branching
+
+- Guard clauses come first. No `else` after a `return` or a `throw`.
+- Use `match (true)` for three or more branches.
+- No nested ternaries, and no ternary inside an argument.
+- One condition per check. A call made for its side effect stands on its own line.
+- Success exits come first and the final `throw` is the last statement.
+
+## Values and errors
+
+- A value that must be valid is a value object that validates in its constructor.
+- Expected failures throw a domain exception with a named constructor, such as
+  `WorkspaceException::becauseFolderIsInvalid()`.
+- A DTO changes through methods that return a new instance, such as `withFolder`,
+  `withoutFolder` and `withFolderRenamed`. This does not apply to Action DTOs, which only
+  expose static factories, getters and casts.
+- Rules for ordering, filtering and searching a list live in a custom collection.
+- Name a variable after the domain type it holds.
+
+## Standard library and framework
+
+- Prefer framework helpers such as `File`, `Str`, `Arr` and `collect` when they are
+  shorter or clearer.
+- Keep native PHP when a helper would change the failure behaviour or add steps.
+- A plain loop beats a pipeline that needs a comment.
+- Use `static fn` when a callback does not use `$this`.
+- Return a collection pipeline directly when it is the result, one step per line.
+
+## Before finishing a file
+
+1. The public method reads top to bottom.
+2. No complex expression hides in an argument.
+3. No nested block remains where a guard would work.
+4. No comment only restates the code. Apply `write-comments`.
+5. No class only forwards to another class.

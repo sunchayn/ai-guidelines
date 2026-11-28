@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.ai/agenteq/config.json
+.mcp.json
+CLAUDE.md
+.ai/agenteq/sync-manifest.json
