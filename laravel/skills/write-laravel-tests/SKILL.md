@@ -9,6 +9,13 @@ metadata:
 
 Apply `write-php-tests` first.
 
+## Placement
+
+- Unit and functional tests mirror the source path under `tests/App/`.
+- Integration tests mirror the source path under `tests/Integration/`, such as
+  `tests/Integration/Http/`, `tests/Integration/Mcp/` and `tests/Integration/Console/`.
+  Never put them under `tests/App/`.
+
 ## Setup
 
 - Resolve the subject with `resolve()`. Use `new` only in a unit test with no
