@@ -20,6 +20,18 @@ Rules written in a project's own guidelines win over these.
 - Say what was not checked. Never claim a check that did not run.
 - Verify the output before reporting it, for example that a screenshot or a rendered file actually changed.
 
+## Explaining decisions and behaviour changes
+
+Use this whenever you ask for a decision, or propose or report a change in behaviour. The reader must be able to decide from the message alone.
+
+- Say what happens today, and check it in the code first. Say so when the feature does not exist yet.
+- Say what would change. Separate a change to existing behaviour from new behaviour.
+- Walk through one concrete example with real names and values.
+- Compare the options by what the user or caller sees, what happens to their data and how much work it takes them. A table works well.
+- Recommend one option and give the reason.
+- Explain technical terms such as status codes by their effect.
+- Ask one decision per question. Put this context in the question itself, or in a message right before it.
+
 ## Writing files
 
 - Break lines only after punctuation, never in the middle of a sentence. There are two exceptions.
