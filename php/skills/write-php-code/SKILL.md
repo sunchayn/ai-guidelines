@@ -58,6 +58,9 @@ Order methods this way.
   familiar native functions and fluent framework calls may stay on one line.
 - Break a call chain on a dependency one link per line.
 - Do not hide a complex expression inside an argument. Name it in a variable first.
+- A constructor or a call with arguments, passed as an argument, goes on its own line
+  with a trailing comma, even when it is the only argument. Keep it inside the call when
+  every value is clear.
 - Do not add a variable that only repeats a simple call.
 - A multi-line call has an empty line before and after it.
 
