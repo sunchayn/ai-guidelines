@@ -84,7 +84,8 @@ export default async function saveRequestAction(options: SaveRequestOptions): Pr
 - No `any`. Narrow `unknown` at the boundary. No non-null assertion to silence the
   checker.
 - Do not use object shorthand. Write `key: key`.
-- Order object literal keys alphabetically.
+- Prefer alphabetical object literal keys. This is not a requirement. Keep a deliberate
+  order, such as `id` and `name` first, or state before computed values and actions.
 - Use braces on every control statement. No short syntax.
 - Keep a blank line around block statements and before a `return` that follows other code.
 - Never nest destructuring.
