@@ -93,6 +93,29 @@ $logger = $this->laravel->makeWith(
 );
 ```
 
+A constructor or a call with arguments follows the same two instructions when it is passed
+as an argument. This also applies when it is the only argument.
+
+```php
+// Avoid
+$validateArticleActionMock
+    ->shouldReceive('execute')
+    ->andReturn(new ValidationResult(
+        title: 'Release notes',
+        errors: [],
+    ));
+
+// Prefer
+$validateArticleActionMock
+    ->shouldReceive('execute')
+    ->andReturn(
+        new ValidationResult(
+            title: 'Release notes',
+            errors: [],
+        ),
+    );
+```
+
 A chain on a dependency takes one link per line.
 
 ```php
