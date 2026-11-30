@@ -18,7 +18,11 @@ In a Laravel project, also apply `write-laravel-tests`.
 | Functional | Anything that needs the container, config, database or disk | `FunctionalTest.php` |
 | Integration | The application layer, such as endpoints, MCP tools and commands. One entry point per file | `IntegrationTest.php` |
 
-- Mirror the source path under `tests/`.
+- Mirror the source path under `tests/`. A framework skill may name integration tests
+  differently.
+- A unit test extends the PHPUnit `TestCase`. When a file named `UnitTest.php` extends the
+  framework test case, check what it needs. Change the base class when it runs without the
+  framework, and rename the file only when it does not.
 - Add `#[CoversClass(...)]`.
 - Name methods `test_it_does_the_thing(): void`. Describe behaviour.
 

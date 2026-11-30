@@ -12,9 +12,26 @@ Apply `write-php-tests` first.
 ## Placement
 
 - Unit and functional tests mirror the source path under `tests/App/`.
-- Integration tests mirror the source path under `tests/Integration/`, such as
+- Integration tests live under `tests/Integration/`, grouped by application, such as
   `tests/Integration/Http/`, `tests/Integration/Mcp/` and `tests/Integration/Console/`.
   Never put them under `tests/App/`.
+
+### Integration test names
+
+Name an integration test after its entry point, not after the class that serves it.
+
+- Keep the application and domain folders of the source path.
+- Leave out folders that only group classes by type, such as `Controllers`,
+  `Commands` or `Server`.
+- Leave out the `Controller`, `Tool` and `Command` suffixes.
+- When one class serves several endpoints, name each file after its endpoint.
+
+| Source | Test |
+| --- | --- |
+| `Http/Api/Article/Controllers/ShowArticleController.php` | `Http/Api/Article/ShowArticleIntegrationTest.php` |
+| `Http/Api/Tools/Controllers/ToolController.php`, method `hash` | `Http/Api/Tools/HashIntegrationTest.php` |
+| `Mcp/Article/Tools/SearchArticlesTool.php` | `Mcp/Article/Tools/SearchArticlesIntegrationTest.php` |
+| `Console/Commands/PruneArticlesCommand.php` | `Console/PruneArticlesIntegrationTest.php` |
 
 ## Setup
 
