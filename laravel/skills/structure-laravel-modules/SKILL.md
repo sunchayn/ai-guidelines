@@ -68,6 +68,9 @@ it by area, not by class type.
   `FilesystemService` or `GoogleDriveService`.
 - A class is a Service only when it fits this definition. Otherwise use the folder for
   what it is, such as `ValueObjects`, `Collections` or `Actions`.
+- A `Services/{Area}/` folder holds everything the Service owns, such as its own
+  `Actions`, `Strategies`, processors, `DataTransferObjects` and `Contracts`. These need
+  not fit the Service definition themselves.
 - A Service that the whole application uses lives in `app/Infrastructure`. A Service that
   belongs to one domain lives in its module.
 - A Service may use actions that are scoped to the Service. It does not run domain
