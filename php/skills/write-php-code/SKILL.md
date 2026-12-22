@@ -20,6 +20,9 @@ calls.
 - Keep a blank line around control blocks.
 - Use TitleCase enum keys.
 - Describe array shapes in PHPDoc.
+- Break a shape annotation in a doc block over several lines when it is too long for one.
+  Put each key on its own line, indent nested shapes, and end each line with a comma.
+  PHPStan reads the multi-line form the same as the single line one.
 - Use `@final` in the class doc block, not the `final` keyword, on classes that tests spy
   or mock.
 - Import global classes, such as `use Exception;`.
