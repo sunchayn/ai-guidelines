@@ -66,7 +66,8 @@ $manifest = ManifestFile::fromRaw($manifestContent);
 Spread code over several lines when that makes its parts easier to see.
 
 A short and familiar call stays on one line, such as a native function or a fluent
-framework method.
+framework method, when every argument is a plain value. A negation such as `! $isOpen`
+counts as a plain value.
 
 ```php
 str_repeat('a', 301);
@@ -74,9 +75,21 @@ in_array($name, $names, true);
 'users/'.str_repeat('a', 61);
 ```
 
-A call is dense when an argument is a closure, an array literal or another call with
-arguments. A dense call takes one argument per line, and so does a line longer than
-about 100 characters.
+A call is dense when an argument is a closure, an array literal, another call with
+arguments or an expression, such as a comparison or a ternary. A dense call
+takes one argument per line, even for a familiar function like `throw_if`. So does a
+line longer than about 100 characters.
+
+```php
+// Avoid
+throw_if($exercise->user_id === null, ExerciseNotCustomException::create());
+
+// Prefer
+throw_if(
+    $exercise->user_id === null,
+    ExerciseNotCustomException::create(),
+);
+```
 
 An array literal passed to a call follows two instructions.
 
