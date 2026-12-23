@@ -82,12 +82,12 @@ line longer than about 100 characters.
 
 ```php
 // Avoid
-throw_if($exercise->user_id === null, ExerciseNotCustomException::create());
+throw_if($invoice->owner_id === null, InvoiceNotOwnedException::create());
 
 // Prefer
 throw_if(
-    $exercise->user_id === null,
-    ExerciseNotCustomException::create(),
+    $invoice->owner_id === null,
+    InvoiceNotOwnedException::create(),
 );
 ```
 
