@@ -58,7 +58,13 @@ Order methods this way.
 - Fluent framework calls, such as `where()`, `when()` and `assertJsonPath()`, may stay
   positional. A complex framework call may still use named arguments.
 - Split a call with more than one argument, one per line with a trailing comma. Short,
-  familiar native functions and fluent framework calls may stay on one line.
+  familiar native functions and fluent framework calls may stay on one line, but only
+  when every argument is a plain value.
+  A variable, a literal, a constant, a property and a negation such as `! $isOpen` are
+  plain values.
+  Any other expression always splits the call, however familiar the function is.
+  Such an expression is a comparison, an operator, a ternary or a call with arguments,
+  as in `throw_if($user === null, UserMissing::create())`.
 - Break a call chain on a dependency one link per line.
 - Do not hide a complex expression inside an argument. Name it in a variable first.
 - A constructor or a call with arguments, passed as an argument, goes on its own line
