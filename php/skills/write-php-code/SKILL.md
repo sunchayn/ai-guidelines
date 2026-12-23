@@ -91,6 +91,14 @@ Order methods this way.
   expose static factories, getters and casts.
 - Rules for ordering, filtering and searching a list live in a custom collection.
 - Name a variable after the domain type it holds.
+- A name must say what the value is, not only which domain type it relates to.
+  A name never suggests loaded data when the value is not loaded data.
+  A query builder is a query, such as `$exercisesQuery` or `$baseQuery`.
+  A subquery of ids, a closure, a callback, a path and a list of ids each get a name
+  that says so, such as `$idsQuery`, `$onSaved`, `$photoPath` and `$exerciseIds`.
+  A name in the plural holds a list, and a name in the singular holds one item.
+- Keep a name short when the surrounding code gives the context.
+  In a method about routines, `$baseQuery` is clear and needs no full type name.
 
 ## Standard library and framework
 
