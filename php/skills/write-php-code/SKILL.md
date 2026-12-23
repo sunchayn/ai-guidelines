@@ -64,7 +64,7 @@ Order methods this way.
   plain values.
   Any other expression always splits the call, however familiar the function is.
   Such an expression is a comparison, an operator, a ternary or a call with arguments,
-  as in `throw_if($user === null, UserMissing::create())`.
+  as in `throw_if($report === null, ReportMissing::create())`.
 - Break a call chain on a dependency one link per line.
 - Do not hide a complex expression inside an argument. Name it in a variable first.
 - A constructor or a call with arguments, passed as an argument, goes on its own line
@@ -91,6 +91,14 @@ Order methods this way.
   expose static factories, getters and casts.
 - Rules for ordering, filtering and searching a list live in a custom collection.
 - Name a variable after the domain type it holds.
+- A name must say what the value is, not only which domain type it relates to.
+  A name never suggests loaded data when the value is not loaded data.
+  A query builder is a query, such as `$invoicesQuery` or `$baseQuery`.
+  A subquery of ids, a closure, a callback, a path and a list of ids each get a name
+  that says so, such as `$idsQuery`, `$onSaved`, `$receiptPath` and `$invoiceIds`.
+  A name in the plural holds a list, and a name in the singular holds one item.
+- Keep a name short when the surrounding code gives the context.
+  In a method about invoices, `$baseQuery` is clear and needs no full type name.
 
 ## Standard library and framework
 
