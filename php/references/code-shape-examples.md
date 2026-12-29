@@ -176,6 +176,53 @@ $manifestContent = $this
     );
 ```
 
+## Expressions with operators
+
+A chain does not break in the middle of an expression. The expression is split at its
+operators instead.
+
+```php
+// Avoid
+return $this->has('subject') ? $this
+    ->string('subject')
+    ->toString() : null;
+
+return ! $this
+    ->matcher
+    ->excludes($food);
+
+// Prefer
+return $this->has('subject')
+    ? $this->string('subject')->toString()
+    : null;
+
+return ! $this->matcher->excludes($food);
+```
+
+## Layout of a condition
+
+```php
+// Avoid
+if (! $role
+    ->family()
+    ->accepts($group)) {
+    continue;
+}
+
+// Prefer
+if (! $role->family()->accepts($group)) {
+    continue;
+}
+
+if (
+    $invoice->isOverdue()
+    && $invoice->customer->acceptsReminders()
+    && ! $invoice->hasPendingPayment()
+) {
+    $this->remind($invoice);
+}
+```
+
 ## One condition per check
 
 ```php
