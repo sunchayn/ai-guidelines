@@ -65,11 +65,15 @@ Order methods this way.
   Any other expression always splits the call, however familiar the function is.
   Such an expression is a comparison, an operator, a ternary or a call with arguments,
   as in `throw_if($report === null, ReportMissing::create())`.
-- Break a call chain on a dependency one link per line.
+- A chain of two or more method calls, and a call split over several lines, take one link
+  per line. A property is a link too, as in `$this`, `->action` and `->execute(`.
+  A chain inside an argument may stay on one line of up to 80 characters.
 - Do not hide a complex expression inside an argument. Name it in a variable first.
 - A constructor or a call with arguments, passed as an argument, goes on its own line
   with a trailing comma, even when it is the only argument. Keep it inside the call when
   every value is clear.
+- A DTO has its own variable when it has six or more arguments and at least one of them
+  spans several lines. The number of arguments alone is not a reason to move it out.
 - Do not add a variable that only repeats a simple call.
 - A multi-line call has an empty line before and after it.
 

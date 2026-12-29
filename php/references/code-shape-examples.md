@@ -129,7 +129,44 @@ $validateArticleActionMock
     );
 ```
 
-A chain on a dependency takes one link per line.
+A DTO with six or more arguments gets its own variable when at least one of them spans
+several lines. Such an object is hard to read inside a call. A DTO whose arguments each fit
+on one line stays inside the call, however many it has.
+
+```php
+// Avoid
+$this->createItemAction->execute(
+    data: new CreateItemData(
+        userId: $userId,
+        name: $name,
+        section: $section,
+        stock: $stock,
+        storeId: $storeId,
+        price: Money::fromCents(
+            amount: $amountInCents,
+            currency: $currency,
+        ),
+    ),
+);
+
+// Prefer
+$data = new CreateItemData(
+    userId: $userId,
+    name: $name,
+    section: $section,
+    stock: $stock,
+    storeId: $storeId,
+    price: Money::fromCents(
+        amount: $amountInCents,
+        currency: $currency,
+    ),
+);
+
+$this->createItemAction->execute($data);
+```
+
+A chain, or a call split over several lines, takes one link per line. A property is a link
+too.
 
 ```php
 $manifestContent = $this
