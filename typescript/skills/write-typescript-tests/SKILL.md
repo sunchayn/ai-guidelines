@@ -18,7 +18,8 @@ metadata:
 ## Shape
 
 - Structure each test as arrange, act and assert, separated by blank lines.
-- Test behaviour, not implementation details or class names.
+- Test behaviour, not implementation details or class names. A layout component whose
+  only output is its classes may assert them.
 - Mock at the boundary, such as the HTTP client, with typed fixtures.
 - Never call a real API.
 - Use fake timers for anything based on time.

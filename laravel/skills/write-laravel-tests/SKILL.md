@@ -79,6 +79,10 @@ tools and console commands.
 - Cover unauthenticated access, access to another user's resource, and retries of
   idempotent creates, where each applies.
 - Request routes by name.
+- Test behaviour set on a route group or in the middleware setup once, over all its
+  routes, not in each page test.
+- For a route with several constrained parameters, give each parameter its own invalid
+  case and keep the others valid.
 - Resources need no test of their own. Assert the response shape here and add
   `#[CoversClass]` for the resource.
 - Put the route and payload on their own lines, and one chain link per line.
