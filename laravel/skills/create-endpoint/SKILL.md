@@ -17,6 +17,18 @@ Apply `design-rest-api` first.
 
 - Always validate in a Form Request, never in the controller.
 - Define authorization with the rules.
+- Convert input inside the request, and expose it through a public method such as
+  `getStock()`. This covers casts, enums and dates, defaults, conditions and changes such
+  as `lower()`.
+- A plain read stays in the controller, such as `$request->string('id')->toString()` or
+  `$request->boolean('is_staple')`.
+
+```php
+public function getStock(): Stock
+{
+    return $this->enum('stock', Stock::class) ?? Stock::InStock;
+}
+```
 
 ## Controller
 
