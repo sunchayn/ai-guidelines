@@ -64,6 +64,11 @@ tools and console commands.
 ### Every entry point
 
 - One entry point per file, ending in `IntegrationTest.php`.
+- A file covers its entry point, with the request and the resources of that entry point,
+  and nothing else. The behaviour of Actions, Queries, services and jobs is proven in their
+  functional tests.
+- A test of a route group or of the middleware setup has no single entry point. It covers
+  the middleware or renderer it proves, and no class of a domain module.
 - Mock or spy every Action in every test, except `test_it_integrates`.
 - Add one `test_it_integrates` when the other tests mock. It runs with no mocks and
   asserts only that the parts connect.
