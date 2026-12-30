@@ -68,6 +68,10 @@ Order methods this way.
 - A chain of two or more method calls, and a call split over several lines, take one link
   per line. A property is a link too, as in `$this`, `->action` and `->execute(`.
   A chain inside an argument may stay on one line of up to 80 characters.
+- A single call on a variable or on `$this` stays on the same line as it, even when its
+  arguments are split, as in `$item->only(` and `$this->assertSame(`.
+- The call that starts a chain stays on one line when all its values are plain and it fits
+  in 100 characters, as in `ItemResource::collection($slot->items)`.
 - A chain that an operator works on, such as `!`, a cast, `??`, `&&` or a ternary, never
   breaks in the middle of the expression. Keep it on one line when it fits in 100
   characters. Otherwise split the expression at its operators. A chain that is still too

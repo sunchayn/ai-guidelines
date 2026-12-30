@@ -176,6 +176,30 @@ $manifestContent = $this
     );
 ```
 
+A single call on a variable stays with it, and so does the call that starts a chain when
+its values are plain.
+
+```php
+// Avoid
+$before = $item
+    ->only(
+        $request->getChangedFields(),
+    );
+
+$items = ItemResource::collection(
+    $slot->items,
+)
+    ->resolve($request);
+
+// Prefer
+$before = $item->only(
+    $request->getChangedFields(),
+);
+
+$items = ItemResource::collection($slot->items)
+    ->resolve($request);
+```
+
 ## Expressions with operators
 
 A chain does not break in the middle of an expression. The expression is split at its
