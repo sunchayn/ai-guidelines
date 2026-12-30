@@ -38,7 +38,8 @@ Name an integration test after its entry point, not after the class that serves 
 - Resolve the subject with `resolve()`. Use `new` only in a unit test with no
   dependencies.
 - Use factories with relationship helpers such as `->for($user)`.
-- Write a factory chain on several lines.
+- Write a factory chain on several lines. A bare one stays on one line, as in
+  `User::factory()->create()`, where nothing is set, passed or read.
 - Use semantic factory states, `count()` and sequences. Destructure the result when names
   help.
 - Create unrelated data inline without variables.
