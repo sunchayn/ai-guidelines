@@ -107,7 +107,12 @@ $logger = $this->laravel->makeWith(
 ```
 
 A constructor or a call with arguments follows the same two instructions when it is passed
-as an argument. This also applies when it is the only argument.
+as an argument. This also applies when it is the only argument, unless it is a call that
+takes plain values and the line fits in 100 characters.
+
+```php
+$limit->by($this->clientOf($request));
+```
 
 ```php
 // Avoid
