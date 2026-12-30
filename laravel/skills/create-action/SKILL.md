@@ -49,7 +49,7 @@ $this->createProductAction->execute(data: $productData);
 - A module never imports from an application, so a DTO factory never receives a request
   class.
 
-- Place it in `DataTransferObjects/` and name input DTOs `{Name}Data`.
+- Place it in `DataTransferObjects/` and name every DTO `{Name}Data`, inputs and results alike.
 - Keep it immutable, with promoted `public readonly` properties.
 - Use `final readonly class` only when no mocked method returns it, because Mockery cannot
   extend it.
@@ -62,8 +62,8 @@ $this->createProductAction->execute(data: $productData);
 
 - Return what makes sense, such as a model, a DTO, a value object or a primitive.
 - Use a contract when the project's module rules require it.
-- Name a result DTO after the action result, such as `WorkspaceScanResult`. Avoid names
-  such as `Data`, `Info` or `Snapshot` for results.
+- Name a result DTO after the action result, such as `WorkspaceScanResultData`. Avoid vague
+  names such as `InfoData` or `SnapshotData`.
 - Do not add a DTO that only mirrors another object for a response. The API resource reads
   the object.
 

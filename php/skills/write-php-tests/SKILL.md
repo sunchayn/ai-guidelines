@@ -14,10 +14,11 @@ In a Laravel project, also apply `write-laravel-tests`.
 
 | Suite | Use for | File suffix |
 | --- | --- | --- |
-| Unit | One class with no framework, such as DTOs and value objects | `UnitTest.php` |
+| Unit | One class with no framework, such as DTOs, value objects and enums | `UnitTest.php` |
 | Functional | Anything that needs the container, config, database or disk | `FunctionalTest.php` |
 | Integration | The application layer, such as endpoints, MCP tools and commands. One entry point per file | `IntegrationTest.php` |
 
+- An enum with behaviour has its own unit test. Another test does not cover it.
 - Mirror the source path under `tests/`. A framework skill may name integration tests
   differently.
 - A unit test extends the PHPUnit `TestCase`. When a file named `UnitTest.php` extends the

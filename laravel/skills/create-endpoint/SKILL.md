@@ -24,9 +24,9 @@ Apply `design-rest-api` first.
   `$request->boolean('is_staple')`.
 
 ```php
-public function getStock(): Stock
+public function getStock(): StockEnum
 {
-    return $this->enum('stock', Stock::class) ?? Stock::InStock;
+    return $this->enum('stock', StockEnum::class) ?? StockEnum::InStock;
 }
 ```
 

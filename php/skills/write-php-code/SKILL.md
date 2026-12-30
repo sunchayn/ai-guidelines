@@ -19,6 +19,8 @@ calls.
   control blocks.
 - Keep a blank line around control blocks.
 - Use TitleCase enum keys.
+- Suffix every enum with `Enum`, such as `OrderStatusEnum`.
+- Suffix every DTO with `Data`, such as `CreateProductData`.
 - Describe array shapes in PHPDoc.
 - Break a shape annotation in a doc block over several lines when it is too long for one.
   Put each key on its own line, indent nested shapes, and end each line with a comma.
