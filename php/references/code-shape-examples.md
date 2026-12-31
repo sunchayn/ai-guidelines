@@ -176,6 +176,25 @@ $manifestContent = $this
     );
 ```
 
+A short chain passed as an argument is written on one line, when that line fits in 80
+characters.
+
+```php
+// Avoid
+$this->assertSame(
+    $ids,
+    collect($squats)
+        ->pluck('id')
+        ->all(),
+);
+
+// Prefer
+$this->assertSame(
+    $ids,
+    collect($squats)->pluck('id')->all(),
+);
+```
+
 A single call on a variable stays with it, and so does the call that starts a chain when
 its values are plain.
 

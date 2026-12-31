@@ -69,7 +69,9 @@ Order methods this way.
   as in `throw_if($report === null, ReportMissing::create())`.
 - A chain of two or more method calls, and a call split over several lines, take one link
   per line. A property is a link too, as in `$this`, `->action` and `->execute(`.
-  A chain inside an argument may stay on one line of up to 80 characters.
+  A chain inside an argument is the exception. Write it on one line when that line fits in
+  80 characters, as in `collect($squats)->pluck('id')->all(),`. It stays split when it has
+  a comment or a multiline argument, or sits in the body of a `function` closure.
 - A single call on a variable or on `$this` stays on the same line as it, even when its
   arguments are split, as in `$item->only(` and `$this->assertSame(`.
 - The call that starts a chain stays on one line when all its values are plain and it fits
