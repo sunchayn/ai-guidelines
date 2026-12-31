@@ -87,6 +87,8 @@ Order methods this way.
 - The one exception is a call that is the only argument and takes plain values, as in
   `->by($this->clientOf($request))`. It stays on the line when that line fits in 100
   characters. A chain and a constructor still split.
+- Never put a chain link after the closing `)` of a split call that starts the chain. Name
+  the long argument, or the result of that call, in a variable first.
 - A DTO has its own variable when it has six or more arguments and at least one of them
   spans several lines. The number of arguments alone is not a reason to move it out.
 - Do not add a variable that only repeats a simple call.
