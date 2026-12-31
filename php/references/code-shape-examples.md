@@ -134,6 +134,24 @@ $validateArticleActionMock
     );
 ```
 
+A chain link never follows the closing `)` of a split call that starts the chain. Name the
+long argument, or the result of that call, in a variable first.
+
+```php
+// Avoid
+dispatch(
+    new ForgetAnalyticsUserJob(
+        userId: $userId,
+    ),
+)
+    ->afterCommit();
+
+// Prefer
+$job = new ForgetAnalyticsUserJob(userId: $userId);
+
+dispatch($job)->afterCommit();
+```
+
 A DTO with six or more arguments gets its own variable when at least one of them spans
 several lines. Such an object is hard to read inside a call. A DTO whose arguments each fit
 on one line stays inside the call, however many it has.
